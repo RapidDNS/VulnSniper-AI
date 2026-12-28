@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Authorized JWT Header Validation Template</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font: 14px/1.5 sans-serif; margin: 24px; }
+    label { display: block; margin-top: 12px; }
+    input, textarea { width: 100%; box-sizing: border-box; }
+    textarea { min-height: 110px; font-family: monospace; }
+    button { margin-top: 12px; margin-right: 8px; }
+    pre { background: #111; color: #ddd; padding: 12px; overflow: auto; min-height: 220px; }
+  </style>
+</head>
+<body>
+  <h1>Authorized JWT Header Validation</h1>
+  <p>Use only non-destructive requests in an authorized environment.</p>
+
+  <label>
+    Endpoint URL
+    <input id="endpoint" value="https://REPLACE-WITH-AUTHORIZED-ENDPOINT">
+  </label>
+
+  <label>
+    Auth Header Name
+    <input id="headerName" value="Authorization">
+  </label>
+
+  <label>
+    Token Value
+    <textarea id="token">REPLACE_WITH_AUTHORIZED_TEST_TOKEN</textarea>
+  </label>
+
+  <label>
+    Optional JSON Body
+    <textarea id="body">{}</textarea>
+  </label>
+
+  <div>
+    <button id="sendGet">Send GET</button>
+    <button id="sendPost">Send POST</button>
+    <button id="clearLog">Clear Log</button>
+  </div>
+
+  <pre id="log"></pre>
+
+  <script>
+    const logEl = document.getElementById("log");
+
+    function log(...args) {
+      const line = args.map((x) => typeof x === "string" ? x : JSON.stringify(x, null, 2)).join(" ");
+      logEl.textContent += line + "\n";
+      console.log(...args);
+    }
+
+    function buildHeaders() {
+      const headerName = document.getElementById("headerName").value.trim();
+      const token = document.getElementById("token").value.trim();
+      return {
+        [headerName]: token,
+        "Content-Type": "application/json"
+      };
+    }
+
+    async function send(method) {
+      const endpoint = document.getElementById("endpoint").value.trim();
+      const rawBody = document.getElementById("body").value.trim() || "{}";
+      const headers = buildHeaders();
+      const options = { method, headers };
+
+      if (method === "POST") {
+        options.body = rawBody;
+      }
+
+      log("[request]", { endpoint, options });
+
+      try {
+        const response = await fetch(endpoint, options);
+        const text = await response.text();
+        log("[response.status]", response.status);
+        log("[response.headers]", Object.fromEntries(response.headers.entries()));
+        log("[response.body]", text);
+      } catch (error) {
+        log("[error]", String(error));
+      }
+    }
+
+    document.getElementById("sendGet").addEventListener("click", () => send("GET"));
+    document.getElementById("sendPost").addEventListener("click", () => send("POST"));
+    document.getElementById("clearLog").addEventListener("click", () => { logEl.textContent = ""; });
+  </script>
+</body>
+</html>

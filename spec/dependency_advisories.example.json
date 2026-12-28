@@ -1,0 +1,25 @@
+{
+  "advisories": [
+    {
+      "advisory_id": "GHSA-example-0001",
+      "package_name": "lodash",
+      "affected_versions": [
+        "<4.17.21"
+      ],
+      "severity": "high",
+      "source": "GHSA",
+      "summary": "Example advisory entry. Copy this file to spec/dependency_advisories.json and replace with real data."
+    },
+    {
+      "advisory_id": "OSV-example-0002",
+      "package_name": "axios",
+      "affected_versions": [
+        ">=0.0.0",
+        "<1.6.0"
+      ],
+      "severity": "medium",
+      "source": "OSV",
+      "summary": "Example range-based advisory entry for local matching."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# selected_queries_server.txt
+# 服务端漏洞查询路径（相对于 codeql-queries/ 目录）
+
+# RCE (Command Injection & Code Injection)
+Security/CWE-078/CommandInjection.ql
+Security/CWE-094/CodeInjection.ql
+Security/CWE-094/CodeInjectionDynamicImport.ql
+
+# 环境变量注入
+Security/CWE-099/EnvValueInjection.ql
+Security/CWE-099/EnvValueAndKeyInjection.ql
+
+# 原型污染 (Prototype Pollution)
+Security/CWE-915/PrototypePollutingAssignment.ql
+Security/CWE-915/PrototypePollutingMergeCall.ql
+Security/CWE-915/PrototypePollutingFunction.ql
+Security/CWE-915/PrototypePollutionUnsafePropertyName.ql
+
+# SSRF (Server-Side Request Forgery)
+Security/CWE-918/RequestForgery.ql
+
+# SQLi
+Security/CWE-089/SqlInjection.ql
+
+# 文件读取 / 任意路径访问 (Path Traversal)
+Security/CWE-022/TaintedPath.ql
+
+# 反序列化 (Unsafe Deserialization)
+Security/CWE-502/UnsafeDeserialization.ql
+
+# Zip Slip
+Security/CWE-022/ZipSlip.ql
+
+# 硬编码密钥/凭据
+Security/CWE-798/HardcodedCredentials.ql
+Security/CWE-798/HardcodedSecretAssignment.ql

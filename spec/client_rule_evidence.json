@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "description": "Client rule evidence manifest. It separates real benchmark evidence, standalone validated JS fixtures, and qltest-only fallback evidence.",
+  "capabilities": [
+    {
+      "name": "Angular trust bypass",
+      "family": "dom_xss",
+      "rule_ids": [
+        "js/angular-unsafe-trust-bypass"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "juice-shop-client",
+          "minimum_ok": 1,
+          "description": "Real Angular benchmark with DomSanitizer.bypassSecurityTrustHtml."
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-079/UnsafeAngularTrustBypass"
+      ]
+    },
+    {
+      "name": "DOM XSS sinks",
+      "family": "dom_xss",
+      "rule_ids": [
+        "js/xss",
+        "js/xss-through-dom",
+        "js/stored-xss",
+        "js/reflected-xss"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "dvna-client",
+          "minimum_ok": 1,
+          "description": "Real benchmark with an unescaped EJS sink in views/app/products.ejs."
+        }
+      ],
+      "real_candidates": [
+        {
+          "repo": "juice-shop",
+          "file": "frontend/src/app/search-result/search-result.component.ts",
+          "expected": "positive",
+          "sample_kind": "confirmed_public_vuln_candidate"
+        },
+        {
+          "repo": "juice-shop",
+          "file": "frontend/src/app/administration/administration.component.ts",
+          "expected": "positive",
+          "sample_kind": "confirmed_public_vuln_candidate"
+        },
+        {
+          "repo": "dvna",
+          "file": "views/app/products.ejs",
+          "expected": "positive",
+          "sample_kind": "confirmed_public_vuln_candidate"
+        },
+        {
+          "repo": "strapi",
+          "file": "packages/core/content-manager/admin/src/pages/EditView/components/FormInputs/Wysiwyg/PreviewWysiwyg.tsx",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-079/DomBasedXss",
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-079/XssThroughDom",
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-079/StoredXss",
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-079/ReflectedXss"
+      ]
+    },
+    {
+      "name": "Unsafe HTML construction",
+      "family": "dom_xss",
+      "rule_ids": [
+        "js/html-constructed-from-input",
+        "js/xss-through-exception"
+      ],
+      "sample_status": "real_candidate_repos_available",
+      "real_samples": [],
+      "real_candidates": [
+        {
+          "repo": "anode",
+          "file": "packages/notebook-preview/src/NotebookRenderer.tsx",
+          "expected": "positive",
+          "sample_kind": "confirmed_public_vuln_candidate"
+        },
+        {
+          "repo": "anode",
+          "file": "packages/components/src/outputs/SvgOutput.tsx",
+          "expected": "positive",
+          "sample_kind": "confirmed_public_vuln_candidate"
+        },
+        {
+          "repo": "n8n",
+          "file": "packages/frontend/@n8n/design-system/src/directives/n8n-html.ts",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-079/UnsafeHtmlConstruction",
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-079/ExceptionXss"
+      ]
+    },
+    {
+      "name": "Framework HTML sinks",
+      "family": "dom_xss",
+      "rule_ids": [
+        "js/react-unsafe-html",
+        "js/html-fragment-parsing-from-input"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "anode-client",
+          "minimum_ok": 2,
+          "description": "Real benchmark with React dangerouslySetInnerHTML and createContextualFragment sinks in preview components."
+        }
+      ],
+      "real_candidates": [
+        {
+          "repo": "anode",
+          "file": "packages/components/src/outputs/SvgOutput.tsx",
+          "expected": "positive",
+          "sample_kind": "confirmed_public_vuln_candidate"
+        },
+        {
+          "repo": "anode",
+          "file": "packages/components/src/outputs/HtmlOutput.tsx",
+          "expected": "positive",
+          "sample_kind": "confirmed_public_vuln_candidate"
+        },
+        {
+          "repo": "strapi",
+          "file": "packages/core/content-manager/admin/src/pages/EditView/components/FormInputs/Wysiwyg/PreviewWysiwyg.tsx",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-079/UnsafeReactHtml",
+        "codeql-queries/test/query-tests/Security/CWE-079/UnsafeHtmlFragmentParsing"
+      ]
+    },
+    {
+      "name": "Vue HTML sinks",
+      "family": "dom_xss",
+      "rule_ids": [
+        "js/vue-unsafe-html"
+      ],
+      "sample_status": "real_candidate_repos_available",
+      "real_samples": [],
+      "real_candidates": [
+        {
+          "repo": "directus",
+          "file": "app/src/interfaces/presentation-header/helper-text.vue",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        },
+        {
+          "repo": "meteor",
+          "file": "v3-docs/docs/components/ApiBox.vue",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-079/UnsafeVueHtml"
+      ]
+    },
+    {
+      "name": "postMessage broad target origin",
+      "family": "cross_window_messaging",
+      "rule_ids": [
+        "js/postmessage-broad-target-origin"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "anode-client",
+          "minimum_ok": 1,
+          "description": "Confirmed public postMessage vulnerability sample with wildcard targetOrigin in main application comms code."
+        }
+      ],
+      "real_candidates": [
+        {
+          "repo": "Ghost",
+          "file": "ghost/admin/app/components/gh-billing-iframe.js",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        },
+        {
+          "repo": "Ghost",
+          "file": "ghost/core/core/frontend/src/admin-auth/message-handler.js",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-201/PostMessageBroadTargetOrigin"
+      ]
+    },
+    {
+      "name": "postMessage missing origin check",
+      "family": "cross_window_messaging",
+      "rule_ids": [
+        "js/missing-origin-check"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "anode-client",
+          "minimum_ok": 1,
+          "description": "Confirmed public postMessage vulnerability sample with missing origin verification in main application handlers."
+        },
+        {
+          "workspace": "strapi-postmessage",
+          "minimum_ok": 1,
+          "description": "Preview iframe script receives parent messages without origin verification in real CMS preview code."
+        }
+      ],
+      "real_candidates": [
+        {
+          "repo": "n8n",
+          "file": "packages/frontend/editor-ui/src/app/composables/usePostMessageHandler.ts",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        },
+        {
+          "repo": "Directus",
+          "file": "packages/visual-editing/src/lib/directus-frame.ts",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        },
+        {
+          "repo": "Strapi",
+          "file": "packages/core/content-manager/admin/src/preview/utils/previewScript.ts",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-020/MissingOriginCheck"
+      ]
+    },
+    {
+      "name": "postMessage to DOM XSS",
+      "family": "cross_window_messaging",
+      "rule_ids": [
+        "js/postmessage-to-dom-xss"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "anode-postmessage",
+          "minimum_ok": 1,
+          "description": "Real benchmark where unchecked postMessage notebook/output data reaches the rich output rendering chain in SingleOutput.tsx."
+        }
+      ],
+      "real_candidates": [
+        {
+          "repo": "anode",
+          "file": "packages/components/src/outputs/SingleOutput.tsx",
+          "expected": "positive",
+          "sample_kind": "confirmed_public_vuln_candidate"
+        },
+        {
+          "repo": "Directus",
+          "file": "packages/visual-editing/src/lib/directus-frame.ts",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-940/PostMessageToDomXss"
+      ]
+    },
+    {
+      "name": "postMessage sensitive data leak",
+      "family": "cross_window_messaging",
+      "rule_ids": [
+        "js/cross-window-information-leak"
+      ],
+      "sample_status": "real_candidate_repos_available",
+      "real_samples": [],
+      "real_candidates": [
+        {
+          "repo": "Ghost",
+          "file": "ghost/admin/app/components/gh-billing-iframe.js",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-201/PostMessageStar"
+      ]
+    },
+    {
+      "name": "Shared JS prototype pollution",
+      "family": "prototype_pollution",
+      "rule_ids": [
+        "js/prototype-polluting-assignment",
+        "js/prototype-pollution",
+        "js/prototype-pollution-utility",
+        "js/prototype-pollution-unsafe-property-name"
+      ],
+      "sample_status": "standalone_real_fixture_available",
+      "real_samples": [
+        {
+          "workspace": "prototype-pollution-common-app-server",
+          "minimum_ok": 4,
+          "description": "Validated standalone JS benchmark containing deep setter, recursive merge, dynamic key write, and vulnerable merge dependency patterns."
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-915/PrototypePollutionUnsafePropertyName"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "description": "Server rule evidence manifest. It separates real benchmark evidence, standalone validated JS fixtures, and qltest-backed sample gaps.",
+  "capabilities": [
+    {
+      "name": "Server command injection",
+      "family": "command_execution",
+      "rule_ids": [
+        "js/command-line-injection"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "dvna-server",
+          "minimum_ok": 1,
+          "description": "DVNA command execution path validated in server benchmark."
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-078/CommandInjection"
+      ]
+    },
+    {
+      "name": "Server code execution",
+      "family": "code_execution",
+      "rule_ids": [
+        "js/code-injection"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "nodegoat-server",
+          "minimum_ok": 1,
+          "description": "NodeGoat code execution benchmark."
+        },
+        {
+          "workspace": "juice-shop-server",
+          "minimum_ok": 1,
+          "description": "Juice Shop server benchmark with code execution findings."
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-094/CodeInjection"
+      ]
+    },
+    {
+      "name": "Dynamic import code execution",
+      "family": "code_execution",
+      "rule_ids": [
+        "js/code-injection-dynamic-import"
+      ],
+      "sample_status": "real_candidate_repos_available",
+      "real_samples": [],
+      "real_candidates": [
+        {
+          "repo": "loopback-next",
+          "file": "examples/passport-login/src/index.ts",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        },
+        {
+          "repo": "anode",
+          "file": "src/routes.tsx",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-094/CodeInjectionDynamicImport"
+      ]
+    },
+    {
+      "name": "Environment value injection",
+      "family": "env_injection",
+      "rule_ids": [
+        "js/env-value-injection"
+      ],
+      "sample_status": "real_candidate_repos_available",
+      "real_samples": [],
+      "real_candidates": [
+        {
+          "repo": "NodeGoat",
+          "file": "Gruntfile.js",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        },
+        {
+          "repo": "anode",
+          "file": "vite.config.ts",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-099/EnvValueInjection"
+      ]
+    },
+    {
+      "name": "Environment key and value injection",
+      "family": "env_injection",
+      "rule_ids": [
+        "js/env-key-and-value-injection"
+      ],
+      "sample_status": "real_candidate_repos_available",
+      "real_samples": [],
+      "real_candidates": [
+        {
+          "repo": "NodeGoat",
+          "file": "Gruntfile.js",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-099/EnvValueAndKeyInjection"
+      ]
+    },
+    {
+      "name": "Server path traversal",
+      "family": "path_traversal",
+      "rule_ids": [
+        "js/path-injection"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "juice-shop-server",
+          "minimum_ok": 1,
+          "description": "Juice Shop path traversal benchmark."
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-022/TaintedPath"
+      ]
+    },
+    {
+      "name": "Unsafe deserialization",
+      "family": "unsafe_deserialization",
+      "rule_ids": [
+        "js/unsafe-deserialization"
+      ],
+      "sample_status": "real_candidate_repos_available",
+      "real_samples": [],
+      "real_candidates": [
+        {
+          "repo": "anode",
+          "file": "backend/middleware.ts",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        },
+        {
+          "repo": "anode",
+          "file": "src/util/notebook-export.ts",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-502/UnsafeDeserialization.qlref"
+      ]
+    },
+    {
+      "name": "Shared JS prototype pollution",
+      "family": "prototype_pollution",
+      "rule_ids": [
+        "js/prototype-polluting-assignment",
+        "js/prototype-pollution",
+        "js/prototype-pollution-utility",
+        "js/prototype-pollution-unsafe-property-name"
+      ],
+      "sample_status": "standalone_real_fixture_available",
+      "real_samples": [
+        {
+          "workspace": "prototype-pollution-common-app-server",
+          "minimum_ok": 4,
+          "description": "Validated standalone JS benchmark containing deep setter, recursive merge, dynamic key write, and vulnerable merge dependency patterns."
+        }
+      ],
+      "qltests": [
+        "codeql-queries/test/query-tests/Security/CWE-915/PrototypePollutionUnsafePropertyName"
+      ]
+    },
+    {
+      "name": "Server request forgery",
+      "family": "request_forgery",
+      "rule_ids": [
+        "js/request-forgery"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "nodegoat-server",
+          "minimum_ok": 1,
+          "description": "NodeGoat SSRF-style benchmark."
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-918/RequestForgery.qlref"
+      ]
+    },
+    {
+      "name": "Server SQL injection",
+      "family": "sql_injection",
+      "rule_ids": [
+        "js/sql-injection"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "nodegoat-server",
+          "minimum_ok": 1,
+          "description": "NodeGoat SQL injection benchmark."
+        },
+        {
+          "workspace": "juice-shop-server",
+          "minimum_ok": 1,
+          "description": "Juice Shop SQL injection benchmark."
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-089/typed/SqlInjection.qlref"
+      ]
+    },
+    {
+      "name": "Zip Slip",
+      "family": "zip_slip",
+      "rule_ids": [
+        "js/zipslip"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "juice-shop-server",
+          "minimum_ok": 1,
+          "description": "Juice Shop Zip Slip benchmark."
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-022/ZipSlip"
+      ]
+    },
+    {
+      "name": "Server hardcoded credentials",
+      "family": "hardcoded_secrets",
+      "rule_ids": [
+        "js/hardcoded-credentials",
+        "js/suspicious-hardcoded-secret-assignment"
+      ],
+      "sample_status": "real_benchmark_available",
+      "real_samples": [
+        {
+          "workspace": "nodegoat-server",
+          "minimum_ok": 1,
+          "description": "NodeGoat and DVNA contain server-side default credentials and secrets."
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-798/HardcodedCredentials.qlref",
+        "codeql-queries/test/query-tests/Security/CWE-798/HardcodedSecretAssignment"
+      ]
+    },
+    {
+      "name": "Build artifact leak",
+      "family": "artifact_leak",
+      "rule_ids": [
+        "js/build-artifact-leak"
+      ],
+      "sample_status": "real_candidate_repos_available",
+      "real_samples": [],
+      "real_candidates": [
+        {
+          "repo": "anode",
+          "file": "src/runtime/ai-provider.ts",
+          "expected": "positive",
+          "sample_kind": "risk_candidate"
+        },
+        {
+          "repo": "medusa",
+          "file": "www/utils/packages/docs-generator/src/classes/examples/oas.ts",
+          "expected": "negative",
+          "sample_kind": "safe_negative"
+        }
+      ],
+      "qltests": [
+        "codeql_repo/javascript/ql/test/query-tests/Security/CWE-312/BuildArtifactLeak.qlref"
+      ]
+    }
+  ]
+}

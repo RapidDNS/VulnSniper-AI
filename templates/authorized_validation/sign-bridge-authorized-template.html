@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Authorized Sign Bridge Validation Template</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font: 14px/1.5 sans-serif; margin: 24px; }
+    iframe { width: 100%; height: 420px; border: 1px solid #999; margin: 12px 0; }
+    button { margin-right: 8px; }
+    pre { background: #111; color: #ddd; padding: 12px; overflow: auto; min-height: 240px; }
+  </style>
+</head>
+<body>
+  <h1>Authorized Sign Bridge Validation</h1>
+  <p>Use only a safe canary message in an authorized environment.</p>
+
+  <div>
+    <button id="loadFrame">Load Frame</button>
+    <button id="sendReadyCheck">Wait For Ready</button>
+    <button id="sendCanarySign">Send Canary Sign Request</button>
+    <button id="clearLog">Clear Log</button>
+  </div>
+
+  <iframe id="targetFrame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+  <pre id="log"></pre>
+
+  <script>
+    const CONFIG = {
+      TODO_IFRAME_URL: "https://REPLACE-WITH-AUTHORIZED-TARGET-PAGE",
+      TODO_TARGET_ORIGIN: "https://REPLACE-WITH-AUTHORIZED-TARGET-ORIGIN",
+      TODO_MESSAGE_TYPE_KEY: "type",
+      TODO_MESSAGE_TYPE_VALUE: "REPLACE_WITH_EXPECTED_MESSAGE_TYPE",
+      TODO_READY_VALUE: "ready",
+      TODO_SIGN_VALUE: "sign",
+      TODO_SUCCESS_VALUE: "success",
+      TODO_CANARY_MESSAGE: "authorized-canary-message",
+      TODO_CANARY_DESCRIPTION: "authorized-canary-description"
+    };
+
+    const logEl = document.getElementById("log");
+    const frameEl = document.getElementById("targetFrame");
+    let readySeen = false;
+
+    function log(...args) {
+      const line = args.map((x) => typeof x === "string" ? x : JSON.stringify(x, null, 2)).join(" ");
+      logEl.textContent += line + "\n";
+      console.log(...args);
+    }
+
+    function buildSignRequest() {
+      return {
+        [CONFIG.TODO_MESSAGE_TYPE_KEY]: CONFIG.TODO_MESSAGE_TYPE_VALUE,
+        message: CONFIG.TODO_SIGN_VALUE,
+        payload: {
+          message: CONFIG.TODO_CANARY_MESSAGE,
+          description: CONFIG.TODO_CANARY_DESCRIPTION
+        }
+      };
+    }
+
+    window.addEventListener("message", (event) => {
+      log("[message.origin]", event.origin);
+      log("[message.data]", event.data);
+
+      if (
+        event.data &&
+        event.data[CONFIG.TODO_MESSAGE_TYPE_KEY] === CONFIG.TODO_MESSAGE_TYPE_VALUE &&
+        event.data.message === CONFIG.TODO_READY_VALUE
+      ) {
+        readySeen = true;
+        log("[state] ready received");
+      }
+    });
+
+    document.getElementById("loadFrame").addEventListener("click", () => {
+      frameEl.src = CONFIG.TODO_IFRAME_URL;
+      readySeen = false;
+      log("[load] iframe src set", CONFIG.TODO_IFRAME_URL);
+    });
+
+    document.getElementById("sendReadyCheck").addEventListener("click", () => {
+      log("[state] readySeen =", readySeen);
+    });
+
+    document.getElementById("sendCanarySign").addEventListener("click", () => {
+      if (!frameEl.contentWindow) {
+        log("[error] iframe not ready");
+        return;
+      }
+
+      const payload = buildSignRequest();
+      log("[send] payload", payload);
+      frameEl.contentWindow.postMessage(payload, CONFIG.TODO_TARGET_ORIGIN);
+    });
+
+    document.getElementById("clearLog").addEventListener("click", () => {
+      logEl.textContent = "";
+    });
+  </script>
+</body>
+</html>

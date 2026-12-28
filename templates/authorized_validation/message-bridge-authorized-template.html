@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Authorized Message Bridge Validation Template</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font: 14px/1.5 sans-serif; margin: 24px; }
+    iframe { width: 100%; height: 320px; border: 1px solid #999; margin: 12px 0; }
+    button { margin-right: 8px; }
+    pre { background: #111; color: #ddd; padding: 12px; overflow: auto; min-height: 220px; }
+    .hint { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Authorized Message Bridge Validation</h1>
+  <p class="hint">Fill only the <code>TODO_*</code> values. Use a safe canary method in an authorized environment.</p>
+
+  <div>
+    <button id="loadFrame">Load Frame</button>
+    <button id="sendMessage">Send Canary Message</button>
+    <button id="clearLog">Clear Log</button>
+  </div>
+
+  <iframe id="targetFrame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+  <pre id="log"></pre>
+
+  <script>
+    const CONFIG = {
+      TODO_IFRAME_URL: "https://REPLACE-WITH-AUTHORIZED-TARGET-PAGE",
+      TODO_TARGET_ORIGIN: "https://REPLACE-WITH-AUTHORIZED-TARGET-ORIGIN",
+      TODO_SAFE_METHOD_NAME: "REPLACE_WITH_CANARY_METHOD",
+      TODO_SAFE_ARGS: ["canary-value"],
+      TODO_EXPECT_PORT_RESPONSE: true,
+      TODO_EXPECTED_RESPONSE_KEYS: ["success", "result", "error"]
+    };
+
+    const logEl = document.getElementById("log");
+    const frameEl = document.getElementById("targetFrame");
+
+    function log(...args) {
+      const line = args.map((x) => typeof x === "string" ? x : JSON.stringify(x, null, 2)).join(" ");
+      logEl.textContent += line + "\n";
+      console.log(...args);
+    }
+
+    function buildCanaryMessage() {
+      return {
+        method: CONFIG.TODO_SAFE_METHOD_NAME,
+        args: CONFIG.TODO_SAFE_ARGS
+      };
+    }
+
+    function validateResponseShape(data) {
+      return CONFIG.TODO_EXPECTED_RESPONSE_KEYS.some((key) => Object.prototype.hasOwnProperty.call(data || {}, key));
+    }
+
+    document.getElementById("loadFrame").addEventListener("click", () => {
+      frameEl.src = CONFIG.TODO_IFRAME_URL;
+      log("[load] iframe src set", CONFIG.TODO_IFRAME_URL);
+    });
+
+    document.getElementById("sendMessage").addEventListener("click", () => {
+      if (!frameEl.contentWindow) {
+        log("[error] iframe not ready");
+        return;
+      }
+
+      const payload = buildCanaryMessage();
+      log("[send] payload", payload);
+
+      if (CONFIG.TODO_EXPECT_PORT_RESPONSE) {
+        const channel = new MessageChannel();
+        channel.port1.onmessage = (event) => {
+          log("[port1] response", event.data);
+          log("[port1] shape-ok", validateResponseShape(event.data));
+        };
+        frameEl.contentWindow.postMessage(payload, CONFIG.TODO_TARGET_ORIGIN, [channel.port2]);
+      } else {
+        frameEl.contentWindow.postMessage(payload, CONFIG.TODO_TARGET_ORIGIN);
+      }
+    });
+
+    window.addEventListener("message", (event) => {
+      log("[window.message] origin", event.origin);
+      log("[window.message] data", event.data);
+    });
+
+    document.getElementById("clearLog").addEventListener("click", () => {
+      logEl.textContent = "";
+    });
+  </script>
+</body>
+</html>
