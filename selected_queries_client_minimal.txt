@@ -1,0 +1,12 @@
+# 客户端 minimal 查询路径（相对于 codeql-queries/ 目录）
+# 目标：在压缩/混淆严重或完整性较差的输入上，仅保留最稳健的候选检测能力。
+
+# postMessage 风险
+Security/CWE-201/PostMessageBroadTargetOrigin.ql
+Security/CWE-020/MissingOriginCheck.ql
+
+# 敏感信息 / 构建产物
+Security/CWE-798/HardcodedCredentials.ql
+Security/CWE-798/HardcodedSecretAssignment.ql
+Security/CWE-312/BuildArtifactLeak.ql
+Security/CWE-313/PasswordInConfigurationFile.ql

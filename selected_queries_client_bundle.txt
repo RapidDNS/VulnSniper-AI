@@ -1,0 +1,18 @@
+# 客户端 bundle-friendly 查询路径（相对于 codeql-queries/ 目录）
+# 目标：在可读 bundle / 部分还原 sourcemap 输入上保留更稳健的高价值模式检测。
+
+# DOM / HTML / 框架危险渲染
+Security/CWE-079/XssThroughDom.ql
+Security/CWE-079/UnsafeHtmlConstruction.ql
+Security/CWE-079/UnsafeAngularTrustBypass.ql
+
+# postMessage 风险
+Security/CWE-201/PostMessageStar.ql
+Security/CWE-201/PostMessageBroadTargetOrigin.ql
+Security/CWE-020/MissingOriginCheck.ql
+
+# 硬编码凭据 / 敏感信息 / 构建产物
+Security/CWE-798/HardcodedCredentials.ql
+Security/CWE-798/HardcodedSecretAssignment.ql
+Security/CWE-312/BuildArtifactLeak.ql
+Security/CWE-313/PasswordInConfigurationFile.ql

@@ -1,0 +1,6 @@
+# selected_queries_client_postmessage.txt
+# postMessage / cross-window messaging 专项验证查询清单（相对于 codeql-queries/ 目录）
+
+Security/CWE-201/PostMessageBroadTargetOrigin.ql
+Security/CWE-020/MissingOriginCheck.ql
+Security/CWE-940/PostMessageToDomXss.ql

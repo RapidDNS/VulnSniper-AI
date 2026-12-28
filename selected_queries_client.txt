@@ -1,0 +1,55 @@
+# selected_queries_client.txt
+# 客户端漏洞查询路径（相对于 codeql-queries/ 目录）
+
+# DOM XSS
+Security/CWE-079/Xss.ql
+Security/CWE-079/XssThroughDom.ql
+Security/CWE-079/StoredXss.ql
+Security/CWE-079/ReflectedXss.ql
+Security/CWE-079/UnsafeHtmlConstruction.ql
+Security/CWE-079/ExceptionXss.ql
+Security/CWE-079/UnsafeAngularTrustBypass.ql
+Security/CWE-079/UnsafeReactHtml.ql
+Security/CWE-079/UnsafeVueHtml.ql
+Security/CWE-079/UnsafeHtmlFragmentParsing.ql
+Security/CWE-079/UnsafeJQueryPlugin.ql
+
+# 开放跳转 / location DOM XSS
+Security/CWE-601/ClientSideUrlRedirect.ql
+
+# 可控 URL 的 fetch/XHR（client-side request forgery）
+Security/CWE-918/ClientSideRequestForgery.ql
+
+# origin / host 检查被 indexOf、includes、缺前导点的 suffix 绕过
+Security/CWE-020/IncompleteHostnameRegExp.ql
+Security/CWE-020/IncompleteUrlSubstringSanitization.ql
+Security/CWE-020/IncorrectSuffixCheck.ql
+
+# RCE / 代码执行 / CLI 执行链
+Security/CWE-078/CommandInjection.ql
+Security/CWE-094/CodeInjection.ql
+Security/CWE-094/CodeInjectionDynamicImport.ql
+
+# CLI / 本地输入影响运行环境
+Security/CWE-099/EnvValueInjection.ql
+Security/CWE-099/EnvValueAndKeyInjection.ql
+Security/CWE-022/TaintedPath.ql
+Security/CWE-502/UnsafeDeserialization.ql
+
+# 原型污染 (Prototype Pollution)
+Security/CWE-915/PrototypePollutingAssignment.ql
+Security/CWE-915/PrototypePollutingMergeCall.ql
+Security/CWE-915/PrototypePollutingFunction.ql
+Security/CWE-915/PrototypePollutionUnsafePropertyName.ql
+
+# postMessage 风险
+Security/CWE-201/PostMessageStar.ql
+Security/CWE-201/PostMessageBroadTargetOrigin.ql
+Security/CWE-020/MissingOriginCheck.ql
+Security/CWE-940/PostMessageToDomXss.ql
+
+# 硬编码凭据 / 密钥 / 敏感信息
+Security/CWE-798/HardcodedCredentials.ql
+Security/CWE-798/HardcodedSecretAssignment.ql
+Security/CWE-312/BuildArtifactLeak.ql
+Security/CWE-313/PasswordInConfigurationFile.ql
