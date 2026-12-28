@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VulnSniper · 登录</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <p class="eyebrow">VulnSniper</p>
+    <h1>检测结果台</h1>
+    <p class="muted">输入访问密码后查看漏洞列表与复现步骤。只在本机打开。</p>
+    <form id="login-form">
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <button type="submit">进入</button>
+      <p id="login-error" class="error" hidden></p>
+    </form>
+    <ul id="access-urls" class="access-urls muted"></ul>
+  </main>
+  <script>
+    const form = document.getElementById('login-form');
+    const error = document.getElementById('login-error');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.hidden = true;
+      const password = document.getElementById('password').value;
+      const response = await fetch('/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({password}),
+      });
+      if (response.ok) {
+        location.href = '/';
+        return;
+      }
+      const data = await response.json().catch(() => ({}));
+      error.textContent = data.error === 'locked'
+        ? `尝试过多，请 ${data.retry_in || 30} 秒后再试`
+        : '密码不正确';
+      error.hidden = false;
+    });
+    fetch('/access.json').then((r) => r.json()).then((data) => {
+      const box = document.getElementById('access-urls');
+      box.innerHTML = (data.urls || []).map((url) => `<li><code>${url}</code></li>`).join('');
+    }).catch(() => {});
+  </script>
+</body>
+</html>

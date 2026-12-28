@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VulnSniper · 资产台</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="shell">
+  <aside class="nav">
+    <p class="eyebrow">VulnSniper</p>
+    <h1 class="nav-title">资产台</h1>
+    <p class="nav-k">厂商</p>
+    <div id="vendor-list" class="vendor-list"></div>
+    <p class="nav-k">菜单</p>
+    <nav class="menu">
+      <a href="#/overview" data-view="overview">总览</a>
+      <a href="#/hosts" data-view="hosts">域名资产</a>
+      <a href="#/http" data-view="http">HTTP 资产</a>
+      <a href="#/stack" data-view="stack">技术架构</a>
+      <a href="#/scans" data-view="scans">扫描记录</a>
+      <a href="#/findings" data-view="findings">检测结果</a>
+    </nav>
+    <div class="nav-foot">
+      <button type="button" id="refresh-assets" class="ghost">刷新资产库</button>
+      <a class="ghost" href="/logout">退出</a>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="top">
+      <div>
+        <p class="eyebrow" id="vendor-eyebrow">厂商</p>
+        <h1 id="page-title">总览</h1>
+      </div>
+      <div class="top-meta">
+        <span id="index-meta" class="muted">加载中…</span>
+      </div>
+    </header>
+
+    <section class="view" id="view-overview"></section>
+
+    <section class="view" id="view-hosts">
+      <form class="filters asset-filters" id="hosts-form">
+        <input name="q" type="search" placeholder="搜索域名、标题、组件…">
+        <select name="status">
+          <option value="">HTTP 状态</option>
+          <option value="200">200</option>
+          <option value="301">301</option>
+          <option value="302">302</option>
+          <option value="401">401</option>
+          <option value="403">403</option>
+          <option value="404">404</option>
+        </select>
+        <label class="chk"><input type="checkbox" name="live" value="1"> 仅存活</label>
+        <label class="chk"><input type="checkbox" name="probed" value="1"> 已探测</label>
+        <label class="chk"><input type="checkbox" name="in_scope" value="1" checked> 范围内</label>
+        <button type="submit">查询</button>
+      </form>
+      <div class="list-head"><span id="hosts-count" class="muted">0</span></div>
+      <div class="list-cols asset-cols asset-cols-head"><span>域名</span><span>状态</span><span>标题 / 组件</span><span>架构</span><span>采集</span></div>
+      <div id="hosts-list" class="list"></div>
+      <nav id="hosts-pager" class="pager"></nav>
+    </section>
+
+    <section class="view" id="view-http">
+      <form class="filters asset-filters" id="http-form">
+        <input name="q" type="search" placeholder="搜索 URL、域名、标题、webserver…">
+        <select name="status">
+          <option value="">HTTP 状态</option>
+          <option value="200">200</option>
+          <option value="301">301</option>
+          <option value="302">302</option>
+          <option value="401">401</option>
+          <option value="403">403</option>
+          <option value="404">404</option>
+        </select>
+        <label class="chk"><input type="checkbox" name="l2l3" value="1"> 仅 L2/L3 路径</label>
+        <button type="submit">查询</button>
+      </form>
+      <div class="list-head"><span id="http-count" class="muted">0</span></div>
+      <div class="list-cols http-cols http-cols-head"><span>URL</span><span>状态</span><span>标题</span><span>组件 / 架构</span></div>
+      <div id="http-list" class="list"></div>
+      <nav id="http-pager" class="pager"></nav>
+    </section>
+
+    <section class="view" id="view-stack">
+      <form class="filters asset-filters" id="stack-form">
+        <input name="q" type="search" placeholder="搜索域名、语言、框架…">
+        <input name="language" type="search" placeholder="语言">
+        <input name="backend" type="search" placeholder="后端">
+        <input name="frontend" type="search" placeholder="前端">
+        <input name="webserver" type="search" placeholder="Web 服务器">
+        <button type="submit">查询</button>
+      </form>
+      <div class="list-head"><span id="stack-count" class="muted">0</span></div>
+      <div class="list-cols stack-cols stack-cols-head"><span>域名</span><span>语言 / 后端</span><span>前端</span><span>Web / OSS</span></div>
+      <div id="stack-list" class="list"></div>
+      <nav id="stack-pager" class="pager"></nav>
+    </section>
+
+    <section class="view" id="view-scans">
+      <form class="filters asset-filters" id="scans-form">
+        <input name="q" type="search" placeholder="搜索域名…">
+        <label class="chk"><input type="checkbox" name="sourcemap" value="1"> SourceMap</label>
+        <label class="chk"><input type="checkbox" name="trailmark" value="1"> Trailmark</label>
+        <button type="submit">查询</button>
+      </form>
+      <div class="list-head"><span id="scans-count" class="muted">0</span></div>
+      <div class="list-cols scan-cols scan-cols-head"><span>域名</span><span>HTTP</span><span>SourceMap</span><span>Trailmark</span></div>
+      <div id="scans-list" class="list"></div>
+      <nav id="scans-pager" class="pager"></nav>
+    </section>
+
+    <section class="view" id="view-findings">
+      <section class="stats" id="stats"></section>
+      <p id="stats-insight" class="insight" hidden></p>
+      <section class="analytics" id="analytics" hidden></section>
+      <section class="filters">
+        <form id="filter-form">
+          <input id="q" name="q" type="search" placeholder="搜索内容、入口、文件、根因…">
+          <input id="domain" name="domain" type="search" placeholder="域名">
+          <select id="type" name="type">
+            <option value="">全部类型</option>
+          </select>
+          <div class="sev-group" id="sev-group">
+            <label><input type="checkbox" name="severity" value="Critical" checked> Critical</label>
+            <label><input type="checkbox" name="severity" value="High" checked> High</label>
+            <label><input type="checkbox" name="severity" value="Medium" checked> Medium</label>
+            <label><input type="checkbox" name="severity" value="Low"> Low</label>
+          </div>
+          <div class="score-block">
+            <span class="muted">分数</span>
+            <div class="score-chips" id="score-chips">
+              <button type="button" class="chip active" data-min="" data-max="">全部</button>
+              <button type="button" class="chip" data-min="0" data-max="49">0–49</button>
+              <button type="button" class="chip" data-min="50" data-max="69">50–69</button>
+              <button type="button" class="chip" data-min="70" data-max="84">70–84</button>
+              <button type="button" class="chip" data-min="85" data-max="100">85–100</button>
+            </div>
+            <input id="min_score" name="min_score" type="number" min="0" max="100" placeholder="最低分">
+            <span class="muted">–</span>
+            <input id="max_score" name="max_score" type="number" min="0" max="100" placeholder="最高分">
+          </div>
+          <select id="status" name="status">
+            <option value="ok" selected>状态：ok</option>
+            <option value="ok,evidence_insufficient,timeout,tool_error">状态：已研判</option>
+            <option value="">状态：全部</option>
+          </select>
+          <select id="verification" name="verification">
+            <option value="structurally_verified,locally_verified" selected>仅已验证</option>
+            <option value="needs_manual_review">仅未验证</option>
+            <option value="false_positive">仅误报</option>
+            <option value="">验证：全部</option>
+          </select>
+          <select id="sort" name="sort">
+            <option value="score_desc">分数从高到低</option>
+            <option value="severity">危害优先</option>
+            <option value="recent">最近扫描</option>
+            <option value="domain">域名</option>
+            <option value="score_asc">分数从低到高</option>
+          </select>
+          <button type="submit">筛选</button>
+          <button type="button" id="reset" class="ghost">重置</button>
+        </form>
+      </section>
+      <main id="view-list" class="layout">
+        <div class="list-wrap">
+          <div class="list-head">
+            <span id="result-count">0 条</span>
+            <select id="page_size">
+              <option value="20">每页 20</option>
+              <option value="50">每页 50</option>
+              <option value="100">每页 100</option>
+            </select>
+          </div>
+          <div class="list-cols list-cols-head" aria-hidden="true">
+            <span>域名</span>
+            <span>漏洞类型</span>
+            <span>危害</span>
+            <span>评分</span>
+            <span>验证</span>
+          </div>
+          <div id="list" class="list"></div>
+          <nav id="pager" class="pager"></nav>
+        </div>
+      </main>
+    </section>
+
+    <div id="host-drawer" class="drawer" hidden></div>
+    <p id="app-error" class="error" hidden></p>
+  </div>
+  <script src="/static/app.js"></script>
+  <script src="/static/assets.js"></script>
+</body>
+</html>
